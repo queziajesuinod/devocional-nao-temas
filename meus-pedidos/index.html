@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Meus pedidos · 365 Vezes Não Temas!</title>
+    <link
+      rel="preload"
+      href="../fonts/AbrilFatface-Regular.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+    />
+    <style>
+      /* Meus pedidos: a pessoa acha o pedido (código, e-mail, WhatsApp ou CPF) e recebe o
+         comprovante com o QR Code da retirada. Primeiro por e-mail, com verificação de entrega;
+         se o e-mail voltar, oferece o WhatsApp cadastrado mostrando só o final do número. */
+      @font-face {
+        font-family: 'Abril Fatface';
+        src: url('../fonts/AbrilFatface-Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Argent CF';
+        src: url('../fonts/ArgentCF-Light.otf') format('opentype');
+        font-weight: 300;
+        font-display: swap;
+      }
+
+      :root {
+        --floresta: #323b28;
+        --salvia: #8e9b83;
+        --salvia-clara: #cdccbd;
+        --creme: #ead9c5;
+        --areia: #e5cdb1;
+        --papel: #ffffff;
+        --papel-quente: #f6f1ea;
+        --preto: #010101;
+        --erro: #8a2f14;
+        --ok: #2f5d34;
+        --fio-escuro: #55604a;
+        --font-display: 'Abril Fatface', Georgia, serif;
+        --font-editorial: 'Argent CF', Georgia, serif;
+        --font-apoio: 'PT Serif', Georgia, serif;
+        --gutter: 20px;
+        --faixa: 52px;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--papel);
+        color: var(--preto);
+        font: 17px/1.6 var(--font-apoio);
+      }
+      p {
+        margin: 0;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        font-weight: 400;
+        margin: 0;
+        text-wrap: balance;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+      }
+      h1 {
+        font-size: clamp(34px, 9vw, 60px);
+        line-height: 0.96;
+      }
+      h2 {
+        font-size: clamp(24px, 6vw, 32px);
+        line-height: 1;
+        color: var(--floresta);
+      }
+      :focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .in {
+        max-width: 760px;
+        margin: 0 auto;
+        padding-inline: var(--gutter);
+      }
+      .olho {
+        font: 400 13px/1 var(--font-display);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .faixa {
+        padding-block: var(--faixa);
+      }
+      .pilha {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        align-items: flex-start;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 54px;
+        font: 400 16px/1.1 var(--font-display);
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        text-decoration: none;
+        text-align: center;
+        padding: 14px 22px;
+        background: var(--floresta);
+        color: var(--creme);
+        border: 1px solid var(--floresta);
+        cursor: pointer;
+        transition:
+          background 0.18s ease-out,
+          color 0.18s ease-out,
+          transform 0.18s ease-out;
+        touch-action: manipulation;
+      }
+      .btn:hover {
+        background: var(--preto);
+        border-color: var(--preto);
+      }
+      .btn:active {
+        transform: scale(0.98);
+      }
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: progress;
+        transform: none;
+      }
+      .btn.claro {
+        background: var(--creme);
+        color: var(--floresta);
+        border-color: var(--creme);
+      }
+      .btn.claro:hover {
+        background: var(--papel);
+        border-color: var(--papel);
+      }
+      .btn.linha {
+        background: transparent;
+        color: var(--floresta);
+      }
+      .btn.linha:hover {
+        background: var(--floresta);
+        color: var(--creme);
+      }
+      .link {
+        justify-self: start;
+        background: none;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        font-size: 15px;
+        color: var(--floresta);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+
+      /* Topo */
+      .barra {
+        background: var(--floresta);
+        color: var(--creme);
+        border-bottom: 1px solid var(--fio-escuro);
+      }
+      .barra a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 52px;
+        font: 400 17px/1 var(--font-display);
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+      .barra span {
+        color: var(--salvia);
+        margin-left: 0.3em;
+      }
+
+      /* Busca */
+      .busca {
+        background: var(--floresta);
+        color: var(--creme);
+      }
+      .busca .olho {
+        background: var(--creme);
+        color: var(--floresta);
+        padding: 9px 13px;
+      }
+      .busca .sub {
+        font-family: var(--font-editorial);
+        font-style: italic;
+        font-weight: 300;
+        font-size: 21px;
+        line-height: 1.25;
+        max-width: 26em;
+      }
+      .form {
+        width: 100%;
+        display: grid;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .form label {
+        font: 400 14px/1 var(--font-display);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--salvia-clara);
+      }
+      .form input {
+        width: 100%;
+        min-height: 56px;
+        padding: 12px 16px;
+        font: 18px/1.2 var(--font-apoio);
+        color: var(--preto);
+        background: var(--papel);
+        border: 1px solid var(--creme);
+        border-radius: 0;
+      }
+      .form input:focus-visible {
+        outline: 3px solid var(--creme);
+        outline-offset: 2px;
+      }
+      .form .dica {
+        font-size: 14px;
+        color: var(--salvia-clara);
+      }
+
+      /* Resultados */
+      .aviso {
+        width: 100%;
+        padding: 16px 18px;
+        border-left: 4px solid var(--floresta);
+        background: var(--creme);
+        font-size: 16px;
+      }
+      .aviso.erro {
+        border-color: var(--erro);
+      }
+      .lista {
+        width: 100%;
+        display: grid;
+        gap: 22px;
+      }
+      .pedido {
+        border: 1px solid var(--floresta);
+        background: var(--papel);
+      }
+      .pedido-topo {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px 16px;
+        padding: 20px 20px 16px;
+        border-bottom: 1px solid var(--floresta);
+      }
+      .pedido-topo h3 {
+        font-size: 26px;
+        line-height: 1;
+        color: var(--floresta);
+      }
+      .selo {
+        font: 400 12px/1 var(--font-display);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 7px 10px;
+        background: var(--floresta);
+        color: var(--creme);
+      }
+      .selo.espera {
+        background: var(--areia);
+        color: var(--floresta);
+      }
+      .pedido-corpo {
+        padding: 18px 20px 22px;
+        display: grid;
+        gap: 16px;
+      }
+      .meta {
+        font-size: 15px;
+        color: var(--fio-escuro);
+      }
+      .contato {
+        display: grid;
+        gap: 4px;
+        font-size: 16px;
+        overflow-wrap: anywhere;
+      }
+      .acoes {
+        display: grid;
+        gap: 10px;
+      }
+
+      /* Painel de status do envio */
+      .status {
+        display: grid;
+        gap: 12px;
+        padding: 16px 18px;
+        border-left: 4px solid var(--salvia);
+        background: var(--papel-quente);
+        font-size: 16px;
+      }
+      .status.ok {
+        border-color: var(--ok);
+      }
+      .status.problema {
+        border-color: var(--erro);
+      }
+      .status strong {
+        font: 400 18px/1.15 var(--font-display);
+        text-transform: uppercase;
+        color: var(--floresta);
+      }
+      .status.problema strong {
+        color: var(--erro);
+      }
+      .trilho {
+        height: 6px;
+        background: var(--salvia-clara);
+        overflow: hidden;
+      }
+      .trilho i {
+        display: block;
+        height: 100%;
+        background: var(--floresta);
+        transform-origin: left;
+        transform: scaleX(0);
+        transition: transform 1s linear;
+      }
+      .numero {
+        font: 400 24px/1 var(--font-display);
+        letter-spacing: 0.02em;
+        color: var(--floresta);
+      }
+
+      /* Ajuda */
+      .ajuda {
+        background: var(--areia);
+      }
+      .ajuda p {
+        max-width: 34em;
+      }
+
+      footer {
+        background: var(--floresta);
+        color: var(--salvia-clara);
+        padding-block: 32px 40px;
+        font-size: 14px;
+      }
+      footer .in {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+      }
+      footer img {
+        width: 92px;
+        height: auto;
+      }
+
+      @media (min-width: 600px) {
+        :root {
+          --gutter: 24px;
+          --faixa: 72px;
+        }
+        .btn {
+          width: auto;
+          padding-inline: 30px;
+          font-size: 17px;
+        }
+        .form {
+          grid-template-columns: minmax(0, 1fr) auto;
+          align-items: end;
+        }
+        .form label,
+        .form .dica {
+          grid-column: 1 / -1;
+        }
+        .form .btn {
+          min-height: 56px;
+        }
+        .acoes {
+          grid-auto-flow: column;
+          justify-content: start;
+        }
+        footer .in {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .btn,
+        .trilho i {
+          transition: none;
+        }
+        .btn:active {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===================== CONFIGURAÇÃO ===================== -->
+    <script>
+      window.MEUS_PEDIDOS = {
+        api: 'https://portal.iecg.com.br', // API do portal (no computador usa http://localhost:3005)
+        eventoId: '37bc4149-aab9-4e90-afd9-f88f248f8504', // evento do devocional no portal
+        whatsapp: '556784661644', // atendimento: só números, com 55 e DDD
+        whatsappExibir: '+55 67 8466-1644'
+      }
+    </script>
+
+    <header class="barra">
+      <div class="in">
+        <a href="../" data-inicio>365 Vezes <span>Não Temas!</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="faixa busca" aria-labelledby="titulo">
+        <div class="in pilha">
+          <span class="olho">Meus pedidos</span>
+          <h1 id="titulo">Receba o seu comprovante</h1>
+          <p class="sub">
+            O comprovante traz o QR Code que você apresenta na retirada do
+            devocional.
+          </p>
+          <form class="form" id="form-busca" novalidate>
+            <label for="busca">Pedido, e-mail, WhatsApp ou CPF</label>
+            <input
+              id="busca"
+              name="q"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Ex.: (67) 99999-0000"
+              required
+            />
+            <button class="btn claro" type="submit" id="btn-buscar">
+              Buscar
+            </button>
+            <p class="dica">
+              Errou o e-mail na compra? Busque pelo WhatsApp ou pelo CPF.
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <section class="faixa" id="resultado" aria-live="polite" hidden>
+        <div class="in pilha" style="gap: 22px">
+          <div class="aviso" id="aviso" hidden></div>
+          <div class="lista" id="lista"></div>
+        </div>
+      </section>
+
+      <section class="faixa ajuda">
+        <div class="in pilha">
+          <h2>Não encontrou o pedido?</h2>
+          <p>
+            Fale com a gente pelo WhatsApp, no número
+            <span data-whats-numero></span>. Informe o nome de quem comprou e
+            enviamos o comprovante para você.
+          </p>
+          <a class="btn" data-whats target="_blank" rel="noopener" href="#"
+            >Falar no WhatsApp</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="in">
+        <img
+          src="../img/essencia-418-claro.svg"
+          alt="Editora Essência 4:18"
+          width="92"
+          height="75"
+        />
+        <p>365 Vezes Não Temas! · Edmilson Oliveira · Edição 2027</p>
+      </div>
+    </footer>
+
+    <script src="meus-pedidos.js"></script>
+  </body>
+</html>
