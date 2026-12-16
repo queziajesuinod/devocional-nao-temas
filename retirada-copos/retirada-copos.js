@@ -3,7 +3,7 @@
  * um copo por pedido, quantos exemplares o pedido tem e se já retirou. Filtro por nome ou e-mail
  * (parte do texto, sem diferença de maiúsculas e acentos) e por situação.
  *
- * API: portal.iecg.com.br · GET /api/public/brinde/:eventId/contemplados  (header X-Brinde-Token)
+ * API: portal.iecg.com.br · GET /api/public/brinde/:eventId/contemplados  (Authorization: Bearer <token>)
  * O token fica só nesta aba (sessionStorage) e some ao fechar ou ao tocar em "Sair".
  */
 ;(function () {
@@ -69,7 +69,8 @@
     const url = API + '/' + encodeURIComponent(C.eventoId || '') + '/contemplados?limite=' + (C.limite || 150)
     let resposta
     try {
-      resposta = await fetch(url, { headers: { 'X-Brinde-Token': token }, cache: 'no-store' })
+      // Authorization (e não um cabeçalho próprio): o proxy do portal só libera cabeçalhos conhecidos no CORS
+      resposta = await fetch(url, { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' })
     } catch (e) {
       throw new Error('Sem conexão com o servidor. Confira a internet e tente de novo.')
     }
