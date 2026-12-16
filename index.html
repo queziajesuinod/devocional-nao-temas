@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>365 Vezes Não Temas! · Pré-venda</title>
+    <title>365 Vezes Não Temas! · Devocional 2027</title>
     <meta
       name="description"
-      content="Devocional anual de Edmilson Oliveira: 365 mensagens para vencer todo temor, uma para cada dia de 2027. Garanta o seu na pré-venda."
+      content="Devocional anual de Edmilson Oliveira: 365 mensagens para vencer todo temor, uma para cada dia de 2027. Garanta o seu."
     />
-    <meta property="og:title" content="365 Vezes Não Temas! · Pré-venda" />
+    <meta property="og:title" content="365 Vezes Não Temas! · Devocional 2027" />
     <meta
       property="og:description"
-      content="Uma mensagem para cada dia de 2027. Garanta o seu na pré-venda."
+      content="Uma mensagem para cada dia de 2027. Garanta o seu."
     />
     <meta property="og:image" content="img/devocional-areia.jpg" />
     <link
@@ -1806,6 +1806,17 @@
           }
         ],
         loteAtual: 0, // 0 = a página decide pelas datas. 1, 2, 3… força esse lote (troca manual).
+
+        // Venda normal: começa sozinha quando o último lote acaba. A página troca "pré-venda" por
+        // "venda" (textos com data-venda), esconde os lotes e usa este preço e este link.
+        // preco vazio = depois do último lote a página mostra "Pré-venda encerrada", como antes.
+        venda: {
+          preco: 'R$ 89,90',
+          parcelas: '', // Ex.: "ou 3x de R$ 29,97"
+          link: 'https://app.iecg.com.br/eventos/2e0b4145-6dfb-461d-9688-2adf124c32d7',
+          envio: 'Retire o seu devocional no campus selecionado', // substitui o "envio" da pré-venda
+          igreja: false // false = esconde o "Compre para presentear" (preço de igreja) na venda
+        },
         fuso: '-03:00', // fuso das datas sem hora (meia-noite da virada). "-03:00" = Brasília; "-04:00" = Mato Grosso do Sul.
 
         // Preço especial para igrejas na compra em volume. preco vazio = o bloco não aparece.
@@ -1845,7 +1856,7 @@
         <nav class="menu" aria-label="Seções da página">
           <a href="#recebe">O devocional</a>
           <a href="#autor">O autor</a>
-          <a href="#oferta">Pré-venda</a>
+          <a href="#oferta" data-venda="Comprar">Pré-venda</a>
           <a href="#duvidas">Dúvidas</a>
         </nav>
         <div class="lado">
@@ -1860,7 +1871,9 @@
       <section class="hero" id="topo">
         <div class="in">
           <div class="hero-txt">
-            <span class="olho selo-pre">Pré-venda · Devocional 2027</span>
+            <span class="olho selo-pre" data-venda="Venda · Devocional 2027"
+              >Pré-venda · Devocional 2027</span
+            >
             <h1>365 dias ouvindo Deus dizer: não temas</h1>
             <p class="sub italico">Inspiração diária para vencer todo temor</p>
             <p class="lede">
@@ -1870,7 +1883,11 @@
             </p>
             <div class="compra">
               <span class="olho lote-etiqueta" data-lote-nome hidden></span>
-              <a class="btn grande" data-cta="topo-hero" href="#oferta"
+              <a
+                class="btn grande"
+                data-cta="topo-hero"
+                href="#oferta"
+                data-venda="Garantir o meu"
                 >Garantir o meu na pré-venda</a
               >
             </div>
@@ -1972,7 +1989,11 @@
             pode fazer um mortal?”
           </blockquote>
           <cite>Salmo 56:3-4</cite>
-          <a class="btn claro grande" data-cta="versiculo-topo" href="#oferta"
+          <a
+            class="btn claro grande"
+            data-cta="versiculo-topo"
+            href="#oferta"
+            data-venda="Garantir o meu"
             >Garantir o meu na pré-venda</a
           >
         </div>
@@ -2125,9 +2146,11 @@
       <section class="faixa areia" id="oferta">
         <div class="in oferta">
           <div class="oferta-topo">
-            <span class="olho">Pré-venda</span>
-            <h2>Garanta o seu antes do lançamento</h2>
-            <p>
+            <span class="olho" data-venda="Venda">Pré-venda</span>
+            <h2 data-venda="Garanta o seu">Garanta o seu antes do lançamento</h2>
+            <p
+              data-venda="Compre agora e comece janeiro com o devocional na mão."
+            >
               Compre agora e receba assim que o devocional for lançado, para
               começar janeiro com ele na mão.
             </p>
@@ -2170,7 +2193,11 @@
               <span class="parc" data-parcelas hidden></span>
             </div>
             <p class="prazo" data-contagem hidden></p>
-            <a class="btn grande" data-cta="card-oferta" href="#oferta"
+            <a
+              class="btn grande"
+              data-cta="card-oferta"
+              href="#oferta"
+              data-venda="Garantir o meu"
               >Garantir o meu na pré-venda</a
             >
             <p class="micro" data-envio></p>
@@ -2184,7 +2211,7 @@
               <li class="brinde" data-brinde hidden></li>
             </ul>
           </div>
-          <div class="lotes-bloco">
+          <div class="lotes-bloco" data-so-prevenda>
             <span class="olho">O preço sobe a cada lote</span>
             <ol
               class="lotes"
@@ -2213,7 +2240,9 @@
           <h2 style="color: var(--floresta)">
             Deixe seu e-mail e avisamos você
           </h2>
-          <p>
+          <p
+            data-venda="Mandamos um aviso com as novidades do devocional. Nada além disso."
+          >
             Mandamos um lembrete antes de a pré-venda acabar e outro no dia do
             lançamento. Nada além disso.
           </p>
@@ -2245,7 +2274,7 @@
             <h2>Antes de garantir o seu</h2>
           </div>
           <div class="faq">
-            <details>
+            <details data-so-prevenda>
               <summary>O que significa pré-venda?</summary>
               <p>
                 Você compra agora e recebe quando o devocional for lançado.
@@ -2311,8 +2340,9 @@
               <summary>Ainda ficou com alguma dúvida?</summary>
               <p>
                 Fale com a gente pelo WhatsApp, no número +55 67 8466-1644.
-                Respondemos sobre o devocional, a pré-venda, o pagamento e a
-                entrega.
+                Respondemos sobre o devocional,
+                <span data-venda="a compra,">a pré-venda,</span> o pagamento e
+                a entrega.
               </p>
               <p>
                 <a
@@ -2401,6 +2431,27 @@
           return dois(x.getUTCDate()) + '/' + dois(x.getUTCMonth() + 1)
         }
 
+        /* ---------- Venda normal: depois do último lote, "pré-venda" vira "venda" ---------- */
+        function entrarNaVenda(v) {
+          P.precoPor = v.preco
+          P.parcelas = v.parcelas || ''
+          P.precoDe = '' // preço cheio: não há "de" para riscar
+          P.fimPrevenda = ''
+          if (v.link) P.linkCheckout = v.link
+          if (v.envio) P.envio = v.envio
+          if (v.igreja === false) P.igreja = null
+          all('[data-venda]', e => {
+            e.textContent = e.dataset.venda
+          })
+          all('[data-so-prevenda]', e => {
+            e.hidden = true
+          })
+          all('[data-lote-nome]', e => {
+            e.hidden = true
+          })
+          document.title = '365 Vezes Não Temas! · Devocional 2027'
+        }
+
         /* ---------- Lotes: decide o lote em venda e passa preço, parcelas, link e prazo para o resto ---------- */
         const lotes = Array.isArray(P.lotes)
           ? P.lotes.filter(l => l && l.nome)
@@ -2480,6 +2531,8 @@
               e.textContent = atual.nome
               e.hidden = false
             })
+          } else if (P.venda && P.venda.preco) {
+            entrarNaVenda(P.venda)
           } else {
             P.precoPor = 'Encerrada'
             P.parcelas = ''

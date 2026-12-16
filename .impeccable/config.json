@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "retirada-copos/index.html"
+        ],
+        "createdAt": "2026-12-16T21:01:11.984Z",
+        "reason": "project brand palette: same --creme/--papel-quente tokens as meus-pedidos/index.html and the sales page"
+      }
+    ]
+  }
+}

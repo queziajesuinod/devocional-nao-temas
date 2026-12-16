@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Retirada dos copos · 365 Vezes Não Temas!</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap"
+    />
+    <style>
+      /* Equipe da retirada: lista dos 150 primeiros (Copo Bucks), quantos copos cada
+         pedido ganhou e se já retirou. Acesso por token; filtro por nome ou e-mail. */
+      @font-face {
+        font-family: 'Abril Fatface';
+        src: url('../fonts/AbrilFatface-Regular.ttf') format('truetype');
+        font-display: swap;
+      }
+      :root {
+        --floresta: #323b28;
+        --salvia: #8e9b83;
+        --salvia-clara: #cdccbd;
+        --creme: #ead9c5;
+        --areia: #e5cdb1;
+        --papel: #ffffff;
+        --papel-quente: #f6f1ea;
+        --preto: #010101;
+        --erro: #8a2f14;
+        --ok: #2f5d34;
+        --fio-escuro: #55604a;
+        --font-display: 'Abril Fatface', Georgia, serif;
+        --font-apoio: 'PT Serif', Georgia, serif;
+        --gutter: 20px;
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--papel-quente);
+        color: var(--preto);
+        font: 16px/1.5 var(--font-apoio);
+      }
+      p { margin: 0; }
+      [hidden] { display: none !important; }
+      :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+      h1, h2 {
+        font-family: var(--font-display);
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+        margin: 0;
+        line-height: 1;
+      }
+      .in { max-width: 1080px; margin: 0 auto; padding-inline: var(--gutter); }
+
+      .barra { background: var(--floresta); color: var(--creme); }
+      .barra .in {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; min-height: 56px;
+      }
+      .barra strong { font: 400 17px/1 var(--font-display); text-transform: uppercase; }
+      .barra strong span { color: var(--salvia-clara); }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 48px; padding: 10px 20px;
+        font: 400 15px/1 var(--font-display); letter-spacing: 0.03em; text-transform: uppercase;
+        background: var(--floresta); color: var(--creme);
+        border: 1px solid var(--floresta); cursor: pointer;
+        transition: background 0.15s ease-out, transform 0.15s ease-out;
+        touch-action: manipulation;
+      }
+      .btn:hover { background: var(--preto); border-color: var(--preto); }
+      .btn:active { transform: scale(0.98); }
+      .btn:disabled { opacity: 0.55; cursor: progress; transform: none; }
+      .btn.linha { background: transparent; color: var(--floresta); }
+      .btn.linha:hover { background: var(--floresta); color: var(--creme); }
+      .barra .btn.linha { color: var(--creme); border-color: var(--salvia); min-height: 38px; padding: 8px 14px; font-size: 13px; }
+      .barra .btn.linha:hover { background: var(--creme); color: var(--floresta); }
+
+      input, select {
+        width: 100%; min-height: 50px; padding: 10px 14px;
+        font: 17px/1.2 var(--font-apoio); color: var(--preto);
+        background: var(--papel); border: 1px solid var(--floresta); border-radius: 0;
+      }
+      label {
+        display: block; margin-bottom: 6px;
+        font: 400 13px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase;
+        color: var(--floresta);
+      }
+      .aviso {
+        padding: 14px 16px; border-left: 4px solid var(--floresta);
+        background: var(--creme);
+      }
+      .aviso.erro { border-color: var(--erro); color: var(--erro); }
+
+      /* Entrada */
+      .entrada { min-height: calc(100vh - 56px); display: grid; place-items: center; padding: 40px var(--gutter); }
+      .entrada form {
+        width: 100%; max-width: 420px; display: grid; gap: 16px;
+        background: var(--papel); border: 1px solid var(--floresta); padding: 28px 24px;
+      }
+      .entrada h1 { font-size: 34px; color: var(--floresta); }
+
+      /* Painel */
+      .painel { padding-block: 28px 56px; display: grid; gap: 22px; }
+      .topo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
+      .topo h1 { font-size: clamp(30px, 6vw, 46px); color: var(--floresta); }
+      .atualizado { font-size: 14px; color: var(--fio-escuro); }
+
+      .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--floresta); border: 1px solid var(--floresta); }
+      .numeros div { background: var(--papel); padding: 14px 16px; }
+      .numeros b { display: block; font: 400 clamp(28px, 6vw, 40px)/1 var(--font-display); color: var(--floresta); font-variant-numeric: tabular-nums; }
+      .numeros span { font-size: 14px; color: var(--fio-escuro); }
+      .numeros .falta b { color: var(--erro); }
+
+      .filtros { display: grid; gap: 12px; }
+
+      .contagem { font-size: 14px; color: var(--fio-escuro); }
+
+      table { width: 100%; border-collapse: collapse; background: var(--papel); border: 1px solid var(--floresta); }
+      th, td { padding: 12px 14px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--salvia-clara); }
+      th {
+        font: 400 12px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase;
+        background: var(--floresta); color: var(--creme); position: sticky; top: 0;
+      }
+      td.num, th.num { text-align: center; font-variant-numeric: tabular-nums; }
+      .pos { color: var(--fio-escuro); font-variant-numeric: tabular-nums; }
+      .nome { font-weight: 700; }
+      .email { font-size: 14px; color: var(--fio-escuro); overflow-wrap: anywhere; }
+      .copos { font: 400 24px/1 var(--font-display); color: var(--floresta); }
+      .rotulo { display: none; font: 14px var(--font-apoio); color: var(--fio-escuro); }
+      .selo {
+        display: inline-block; padding: 6px 10px;
+        font: 400 12px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+      }
+      .selo.sim { background: var(--ok); color: var(--papel); }
+      .selo.nao { background: var(--areia); color: var(--floresta); }
+      .quando { display: block; margin-top: 4px; font-size: 12px; color: var(--fio-escuro); }
+      tr.retirou td { background: #f3f6f1; }
+      .vazio { padding: 28px; text-align: center; color: var(--fio-escuro); }
+
+      @media (min-width: 720px) {
+        :root { --gutter: 28px; }
+        .filtros { grid-template-columns: minmax(0, 1fr) 220px; align-items: end; }
+      }
+      /* Celular: cada linha vira um cartão */
+      @media (max-width: 719px) {
+        table, tbody { display: block; border: 0; background: none; }
+        thead { display: none; }
+        tbody { display: grid; gap: 10px; }
+        tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px; background: var(--papel); border: 1px solid var(--floresta); }
+        tr.retirou { background: #f3f6f1; }
+        td { display: block; padding: 0; border: 0; background: none !important; }
+        td.pos { display: none; }
+        td.quem { grid-column: 1; }
+        td.num { grid-column: 2; grid-row: 1; text-align: right; }
+        td.num .rotulo { display: inline; }
+        td.status { grid-column: 1 / -1; }
+        .quando { display: inline; margin: 0 0 0 8px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .btn { transition: none; }
+        .btn:active { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      window.RETIRADA_COPOS = {
+        api: 'https://portal.iecg.com.br', // no computador usa http://localhost:3005
+        eventoId: '37bc4149-aab9-4e90-afd9-f88f248f8504', // evento do devocional no portal
+        limite: 150
+      }
+    </script>
+
+    <header class="barra">
+      <div class="in">
+        <strong>365 Vezes <span>Não Temas!</span></strong>
+        <button class="btn linha" type="button" id="btn-sair" hidden>Sair</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Entrada com token -->
+      <section class="entrada" id="tela-entrada">
+        <form id="form-token" novalidate>
+          <h1>Retirada dos copos</h1>
+          <p>Área da equipe. Digite o token de acesso.</p>
+          <div>
+            <label for="token">Token</label>
+            <input id="token" type="password" autocomplete="current-password" required />
+          </div>
+          <div class="aviso erro" id="erro-token" role="alert" hidden></div>
+          <button class="btn" type="submit" id="btn-entrar">Entrar</button>
+        </form>
+      </section>
+
+      <!-- Lista -->
+      <section class="in painel" id="tela-lista" hidden>
+        <div class="topo">
+          <div>
+            <h1>Os 150 primeiros</h1>
+            <p class="atualizado" id="atualizado" aria-live="polite"></p>
+          </div>
+          <button class="btn linha" type="button" id="btn-atualizar">Atualizar</button>
+        </div>
+
+        <div class="numeros" aria-label="Resumo">
+          <div><b id="n-copos">0</b><span>copos no total</span></div>
+          <div><b id="n-retirados">0</b><span>copos retirados</span></div>
+          <div class="falta"><b id="n-faltam">0</b><span>copos faltam</span></div>
+        </div>
+
+        <div class="filtros">
+          <div>
+            <label for="filtro">Buscar por nome ou e-mail</label>
+            <input id="filtro" type="search" autocomplete="off" spellcheck="false" placeholder="Ex.: maria ou @gmail" />
+          </div>
+          <div>
+            <label for="status">Situação</label>
+            <select id="status">
+              <option value="">Todos</option>
+              <option value="nao">Ainda não retirou</option>
+              <option value="sim">Já retirou</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="aviso erro" id="erro-lista" role="alert" hidden></div>
+        <p class="contagem" id="contagem" aria-live="polite"></p>
+
+        <table>
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>Comprador</th>
+              <th class="num">Exemplares</th>
+              <th>Retirada</th>
+            </tr>
+          </thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="retirada-copos.js"></script>
+  </body>
+</html>

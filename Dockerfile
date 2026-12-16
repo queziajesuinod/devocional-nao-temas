@@ -22,6 +22,7 @@ COPY --from=source /tmp/project/nginx/default.conf /etc/nginx/conf.d/default.con
 COPY --from=source /tmp/project/index.html /usr/share/nginx/html/index.html
 COPY --from=source /tmp/project/obrigado   /usr/share/nginx/html/obrigado
 COPY --from=source /tmp/project/meus-pedidos /usr/share/nginx/html/meus-pedidos
+COPY --from=source /tmp/project/retirada-copos /usr/share/nginx/html/retirada-copos
 COPY --from=source /tmp/project/fonts      /usr/share/nginx/html/fonts
 COPY --from=source /tmp/project/img        /usr/share/nginx/html/img
 
