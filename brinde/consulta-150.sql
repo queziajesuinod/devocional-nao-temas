@@ -18,6 +18,15 @@ SELECT
   r."orderCode"                                                                          AS order_code,
   TRIM(COALESCE(r."buyerData"->>'buyer_name', r."buyerData"->>'nome', r."buyerData"->>'name')) AS nome,
   LOWER(TRIM(COALESCE(r."buyerData"->>'buyer_email', r."buyerData"->>'email')))          AS email,
+  -- campus: primeiro campo do formulário com "campus" no nome; do comprador, senão do 1º inscrito
+  COALESCE(
+    (SELECT NULLIF(TRIM(b.value), '') FROM json_each_text(r."buyerData") b
+      WHERE b.key ILIKE '%campus%' AND NULLIF(TRIM(b.value), '') IS NOT NULL LIMIT 1),
+    (SELECT NULLIF(TRIM(t.value), '')
+       FROM dev_iecg."RegistrationAttendees" a, json_each_text(a."attendeeData") t
+      WHERE a."registrationId" = r.id AND t.key ILIKE '%campus%' AND NULLIF(TRIM(t.value), '') IS NOT NULL
+      ORDER BY a."attendeeNumber" LIMIT 1)
+  )                                                                                      AS campus,
   r."createdAt"                                                                          AS data_inscricao,
   GREATEST(COALESCE(r.quantity, 1), 1)                                                   AS exemplares,
   1                                                                                      AS copos

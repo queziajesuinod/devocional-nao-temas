@@ -12,7 +12,7 @@
     />
     <style>
       /* Equipe da retirada: lista dos 150 primeiros (Copo Bucks), quantos copos cada
-         pedido ganhou e se já retirou. Acesso por token; filtro por nome ou e-mail. */
+         pedido ganhou, o campus e se já retirou. Acesso por token; busca, filtros e ordenação. */
       @font-face {
         font-family: 'Abril Fatface';
         src: url('../fonts/AbrilFatface-Regular.ttf') format('truetype');
@@ -127,6 +127,19 @@
         background: var(--floresta); color: var(--creme); position: sticky; top: 0;
       }
       td.num, th.num { text-align: center; font-variant-numeric: tabular-nums; }
+      th.num .ordenar { justify-content: center; }
+      .ordenar {
+        display: inline-flex; align-items: center; gap: 6px; width: 100%;
+        min-height: 32px; padding: 0; margin: 0;
+        font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: inherit;
+        color: inherit; background: none; border: 0; cursor: pointer;
+      }
+      .ordenar:hover { color: var(--papel); }
+      .ordenar::after { content: '↕'; opacity: 0.45; font-family: var(--font-apoio); }
+      th[aria-sort='ascending'] .ordenar::after { content: '▲'; opacity: 1; }
+      th[aria-sort='descending'] .ordenar::after { content: '▼'; opacity: 1; }
+      .campus { font-size: 15px; }
+      .vazio-campus { color: var(--fio-escuro); font-style: italic; }
       .pos { color: var(--fio-escuro); font-variant-numeric: tabular-nums; }
       .nome { font-weight: 700; }
       .email { font-size: 14px; color: var(--fio-escuro); overflow-wrap: anywhere; }
@@ -144,7 +157,8 @@
 
       @media (min-width: 720px) {
         :root { --gutter: 28px; }
-        .filtros { grid-template-columns: minmax(0, 1fr) 220px; align-items: end; }
+        .filtros { grid-template-columns: minmax(0, 1fr) 220px 200px; align-items: end; }
+        .so-celular { display: none; }
       }
       /* Celular: cada linha vira um cartão */
       @media (max-width: 719px) {
@@ -156,6 +170,7 @@
         td { display: block; padding: 0; border: 0; background: none !important; }
         td.pos { display: none; }
         td.quem { grid-column: 1; }
+        td.campus { grid-column: 1 / -1; }
         td.num { grid-column: 2; grid-row: 1; text-align: right; }
         td.num .rotulo { display: inline; }
         td.status { grid-column: 1 / -1; }
@@ -216,8 +231,14 @@
 
         <div class="filtros">
           <div>
-            <label for="filtro">Buscar por nome ou e-mail</label>
+            <label for="filtro">Buscar por nome, e-mail ou campus</label>
             <input id="filtro" type="search" autocomplete="off" spellcheck="false" placeholder="Ex.: maria ou @gmail" />
+          </div>
+          <div>
+            <label for="campus">Campus</label>
+            <select id="campus">
+              <option value="">Todos os campus</option>
+            </select>
           </div>
           <div>
             <label for="status">Situação</label>
@@ -225,6 +246,21 @@
               <option value="">Todos</option>
               <option value="nao">Ainda não retirou</option>
               <option value="sim">Já retirou</option>
+            </select>
+          </div>
+          <div class="so-celular">
+            <label for="ordem">Ordenar por</label>
+            <select id="ordem">
+              <option value="posicao:asc">Ordem de compra (1º ao último)</option>
+              <option value="posicao:desc">Ordem de compra (último ao 1º)</option>
+              <option value="nome:asc">Nome (A a Z)</option>
+              <option value="nome:desc">Nome (Z a A)</option>
+              <option value="campus:asc">Campus (A a Z)</option>
+              <option value="campus:desc">Campus (Z a A)</option>
+              <option value="exemplares:desc">Mais exemplares</option>
+              <option value="exemplares:asc">Menos exemplares</option>
+              <option value="retirada:asc">Quem não retirou primeiro</option>
+              <option value="retirada:desc">Quem já retirou primeiro</option>
             </select>
           </div>
         </div>
@@ -235,10 +271,11 @@
         <table>
           <thead>
             <tr>
-              <th class="num">#</th>
-              <th>Comprador</th>
-              <th class="num">Exemplares</th>
-              <th>Retirada</th>
+              <th class="num" data-coluna="posicao"><button type="button" class="ordenar">#</button></th>
+              <th data-coluna="nome"><button type="button" class="ordenar">Comprador</button></th>
+              <th data-coluna="campus"><button type="button" class="ordenar">Campus</button></th>
+              <th class="num" data-coluna="exemplares"><button type="button" class="ordenar">Exemplares</button></th>
+              <th data-coluna="retirada"><button type="button" class="ordenar">Retirada</button></th>
             </tr>
           </thead>
           <tbody id="linhas"></tbody>
